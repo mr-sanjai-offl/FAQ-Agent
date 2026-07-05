@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Production-grade FAQ Agent powered by OpenRouter AI — Upload your FAQ data and get intelligent, natural language answers.">
+  <title>FAQ Agent — Powered by OpenRouter AI</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ========== Header ========== -->
+    <header class="header">
+      <div class="header__brand">
+        <div class="header__logo" aria-hidden="true">🤖</div>
+        <h1 class="header__title">FAQ Agent</h1>
+        <div class="header__gemini-badge" id="geminiStatus">
+          <span class="gemini-dot"></span>
+          <span>Connecting...</span>
+        </div>
+      </div>
+      <div class="header__status" id="statusBadge">
+        <span class="header__status-dot"></span>
+        <span id="statusText">No FAQ Loaded</span>
+      </div>
+      <div class="header__actions">
+        <button class="header__toggle-sidebar" id="toggleSidebar" aria-label="Toggle FAQ panel">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========== Main Layout ========== -->
+    <main class="main">
+      <!-- ===== Sidebar: FAQ Upload & Management ===== -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar__header">
+          <div class="sidebar__title">Knowledge Base</div>
+          <div class="sidebar__subtitle">Upload your FAQ data to get started</div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload FAQ file">
+          <div class="upload-zone__icon">📁</div>
+          <div class="upload-zone__text">
+            Drag & drop or <span>browse files</span>
+          </div>
+          <div class="upload-zone__formats">Supports JSON, CSV, TXT</div>
+          <input type="file" id="fileInput" accept=".json,.csv,.txt,.text">
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="upload-progress" id="uploadProgress">
+          <div class="upload-progress__bar">
+            <div class="upload-progress__fill" id="uploadProgressFill"></div>
+          </div>
+          <div class="upload-progress__text" id="uploadProgressText">Processing...</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="sidebar__actions">
+          <button class="btn btn--primary btn--full" id="loadSampleBtn">
+            ✨ Load Sample FAQ
+          </button>
+        </div>
+        <div class="sidebar__actions" style="padding-top: 0;">
+          <button class="btn btn--secondary btn--full" id="exportBtn" disabled>
+            📥 Export
+          </button>
+          <button class="btn btn--danger btn--full" id="clearBtn" disabled>
+            🗑 Clear All
+          </button>
+        </div>
+
+        <!-- FAQ Stats -->
+        <div class="faq-stats" id="faqStats" style="display: none;">
+          <div class="faq-stats__count">
+            Loaded: <span class="faq-stats__badge" id="faqCount">0</span> entries
+          </div>
+          <div id="faqSource" style="font-style: italic;"></div>
+        </div>
+
+        <!-- Search FAQ list -->
+        <div class="sidebar__search" id="faqSearchWrap" style="display: none;">
+          <input
+            type="text"
+            class="sidebar__search-input"
+            id="faqSearchInput"
+            placeholder="Search FAQ entries..."
+            aria-label="Search FAQ entries"
+          >
+        </div>
+
+        <!-- FAQ List -->
+        <div class="faq-list" id="faqList">
+          <div class="faq-list__empty" id="faqListEmpty">
+            <div class="faq-list__empty-icon">📋</div>
+            <div class="faq-list__empty-text">
+              No FAQ data loaded yet.<br>
+              Upload a file or load the sample dataset to begin.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== Chat Panel ===== -->
+      <section class="chat" id="chatPanel">
+        <!-- Messages Area -->
+        <div class="chat__messages" id="chatMessages">
+          <!-- Welcome screen -->
+          <div class="chat__welcome" id="chatWelcome">
+            <div class="chat__welcome-icon">💬</div>
+            <div class="chat__welcome-title">Welcome to FAQ Agent</div>
+            <div class="chat__welcome-subtitle">Powered by OpenRouter AI</div>
+            <div class="chat__welcome-text">
+              Upload your FAQ knowledge base using the panel on the left, then ask any question in natural language. OpenRouter AI will find the most relevant answer for you.
+            </div>
+            <div class="chat__suggestions" id="suggestions"></div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-indicator__dot"></div>
+          <div class="typing-indicator__dot"></div>
+          <div class="typing-indicator__dot"></div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat__input-area">
+          <div class="chat__input-wrapper">
+            <textarea
+              class="chat__input"
+              id="chatInput"
+              placeholder="Ask anything in natural language..."
+              rows="1"
+              aria-label="Type your question"
+            ></textarea>
+            <button class="chat__send-btn" id="sendBtn" aria-label="Send message">
+              ➤
+            </button>
+          </div>
+          <div class="chat__input-hint">Powered by OpenRouter AI · Press Enter to send · Shift+Enter for new line</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
