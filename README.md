@@ -122,18 +122,3 @@ A: We offer a 14-day money-back guarantee for all plans.
 | `POST /api/sample` | `POST` | Loads the bundled `sample-faq.json` file as the current FAQ knowledge base. |
 | `POST /api/clear` | `POST` | Clears all FAQs from the server's in-memory storage. |
 
----
-
-## 🚀 Deployment
-
-The project contains a `vercel.json` file. To deploy to Vercel:
-
-1. Install the Vercel CLI:
-   ```bash
-   npm i -g vercel
-   ```
-2. Link your project and deploy:
-   ```bash
-   vercel
-   ```
-3. Set your production environment variables (e.g. `OPENROUTER_API_KEY`) on the Vercel Dashboard.
